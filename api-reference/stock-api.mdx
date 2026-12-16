@@ -8,14 +8,14 @@ The Stock API gives you full visibility into inventory across your retail operat
 
 ## Import Endpoints
 
-Send stock data to Tilroy using the import endpoint. All import calls are asynchronous: Tilroy validates the payload on receipt, returns `202 OK`, and processes the message in a background queue. You are responsible for handling any validation errors and setting up monitoring.
+Send stock data to Tilroy using the import endpoint. All import calls are asynchronous: Tilroy validates the payload on receipt, returns `202 Accepted`, and processes the message in a background queue. You are responsible for handling any validation errors and setting up monitoring.
 
 **POST /import/stockcorrections** — Submit stock corrections to update available stock levels in Tilroy.
 
 When Tilroy receives a stock correction, it updates the available stock for the affected SKU and location. Use the `Initialisation` movement type to set opening stock levels when you first go live or when you need to reset stock to a known position.
 
 <Note>
-  Always monitor your import pipeline for validation errors. A `202 OK` response confirms receipt, not successful processing. Check the ProcessLog API for processing outcomes.
+  Always monitor your import pipeline for validation errors. A `202 Accepted` response confirms receipt, not successful processing. Monitor for processing errors.
 </Note>
 
 For the full request schema, see the [Stock API reference](https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/stockapi.html).

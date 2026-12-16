@@ -27,19 +27,19 @@ The Product API uses Tilroy's standard asynchronous import pattern:
   <Step title="Submit your product payload">
     POST your product data to `/import/products`. Structure your payload according to the schema defined in the hosted API documentation.
   </Step>
-  <Step title="Receive 202 OK">
-    Tilroy validates the message structure on receipt. A `202 OK` response confirms the message has been accepted and queued — it does not mean processing is complete.
+  <Step title="Receive 202 Accepted">
+    Tilroy validates the message structure on receipt. A `202 Accepted` response confirms the message has been accepted and queued — it does not mean processing is complete.
   </Step>
   <Step title="Tilroy processes asynchronously">
     Tilroy processes the import from the queue. Processing speed depends on the message type and current system load.
   </Step>
   <Step title="Monitor for errors">
-    Check the ProcessLog API for the outcome of your import. You are responsible for detecting and handling any validation or processing errors.
+    Monitor the outcome of your import. You are responsible for detecting and handling any validation or processing errors.
   </Step>
 </Steps>
 
 <Note>
-  A `202 OK` response confirms receipt, not successful processing. Always monitor the ProcessLog API to verify your product imports have been applied correctly.
+  A `202 Accepted` response confirms receipt, not successful processing. Always monitor that your product imports have been applied correctly.
 </Note>
 
 ## What You Can Import

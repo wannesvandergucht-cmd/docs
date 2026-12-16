@@ -4,7 +4,7 @@ sidebarTitle: "ERP Integration"
 description: "Connect your ERP to Tilroy using import and export APIs. Learn the integration patterns, message flow, and responsibilities for a reliable integration."
 ---
 
-ERP integration with Tilroy follows a bidirectional model — push data from your ERP into Tilroy via import endpoints, and pull Tilroy data (sales, transfers, stock movements) via export endpoints. For real-time operations such as customer lookups and voucher checks, synchronous APIs are available alongside the asynchronous import/export layer.
+ERP integration with Tilroy follows a bidirectional model — push data from your ERP into Tilroy via import endpoints, and pull Tilroy data (sales, transfers, stock movements, cash) via export endpoints or through [webhooks](/guides/webhooks). For real-time operations such as customer lookups and voucher checks, synchronous APIs are available alongside the asynchronous import/export layer.
 
 ## Integration Patterns
 
@@ -22,15 +22,15 @@ Tilroy exposes three distinct integration patterns. Choose the right pattern bas
         If the message is invalid, the API returns an error immediately. Fix the payload and resend — the message was not queued.
       </Step>
       <Step title="Receive 202 Accepted">
-        A valid message returns `202 OK`. Tilroy has accepted the message and queued it for processing. This does **not** mean processing is complete.
+        A valid message returns `202 Accepted`. Tilroy has accepted the message and queued it for processing. This does **not** mean processing is complete.
       </Step>
       <Step title="Monitor for processing errors">
-        Processing happens asynchronously. You are responsible for setting up monitoring and handling any errors that arise after the 202 response. Use the ProcessLog API to track processing status.
+        Processing happens asynchronously. You are responsible for setting up monitoring and alerting on errors that arise after the 202 response.
       </Step>
     </Steps>
 
     <Warning>
-      A `202` response confirms the message was accepted, not that it was successfully processed. Always monitor the ProcessLog API for downstream errors.
+      A `202` response confirms the message was accepted, not that it was successfully processed. Always monitor for processing errors.
     </Warning>
   </Tab>
   <Tab title="Tilroy → ERP (Export)">
@@ -38,7 +38,7 @@ Tilroy exposes three distinct integration patterns. Choose the right pattern bas
 
     <Steps>
       <Step title="Poll the export endpoint">
-        Send a GET request to the relevant `/export/*` endpoint. Results are ordered by modification timestamp.
+        Send a GET request to the relevant `/export/*` endpoint. Results are ordered by their date exported timestamp.
       </Step>
       <Step title="Filter with dateExportedSince">
         Pass `dateExportedSince` as a query parameter to retrieve only messages created or modified after your last successful pull.
@@ -64,7 +64,7 @@ Tilroy exposes three distinct integration patterns. Choose the right pattern bas
     | Voucher API | Validate and redeem vouchers at point of sale |
     | Basket API | Manage active shopping baskets across channels |
 
-    Synchronous APIs require the same authentication headers as import/export endpoints. The Customer API additionally requires an `Authorization: Bearer <token>` header — see the [Authentication API](#) for token generation.
+    Synchronous APIs require the same authentication headers as import/export endpoints. The Customer API additionally requires an `Authorization: Bearer <token>` header — see [Authentication](/authentication) for token generation.
   </Tab>
 </Tabs>
 
@@ -122,7 +122,7 @@ Understanding the difference between validation errors and processing errors is 
 
     **Processing errors (post-202)**
 
-    A `202` response means the message passed validation and entered the queue. Processing errors that occur after this point will not surface as HTTP errors on your original request. Monitor the ProcessLog API and set up alerting so processing failures are caught promptly.
+    A `202` response means the message passed validation and entered the queue. Processing errors that occur after this point will not surface as HTTP errors on your original request. Set up monitoring and alerting so processing failures are caught promptly.
 
     ```json example-validation-error.json
     {

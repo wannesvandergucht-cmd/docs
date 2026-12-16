@@ -10,7 +10,7 @@ The Price API lets you push prices from your ERP or pricing system into Tilroy. 
 
 **POST /import/prices** — Submit price records to Tilroy.
 
-Send an array of price objects as your request body. Tilroy validates the payload on receipt, returns `202 OK`, and processes the import asynchronously.
+Send an array of price objects as your request body. Tilroy validates the payload on receipt, returns `202 Accepted`, and processes the import asynchronously.
 
 ```http request.http
 POST https://api.tilroy.com/priceapi/production/import/prices

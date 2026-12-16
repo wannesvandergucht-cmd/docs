@@ -1,92 +1,42 @@
 ---
 title: "Tilroy API Reference: Complete List of Available APIs"
 sidebarTitle: "Overview"
-description: "Browse the complete list of Tilroy APIs for sales, inventory, pricing, customers, orders, and more — with links to full API documentation for each."
+description: "Browse the complete list of public Tilroy APIs for products, pricing, customers, sales, orders, stock and services, with links to each API reference."
 ---
 
-Tilroy exposes a comprehensive set of APIs for every aspect of retail integration. Each API has its own hosted documentation with full endpoint references, request/response schemas, and examples. Use the cards below to navigate to the API you need.
+This page lists all public Tilroy APIs. Pick the API that matches the data you need and open its reference for endpoints, request and response models.
 
-## Sales & Orders
+<Tip>
+  New to the Tilroy APIs? Start with [Authentication](/authentication) (how to get access and which keys to send), [API concepts](/api-concepts) (import, export and other endpoint types) and [Webhooks](/guides/webhooks) (get notified when customers, orders, stock or vouchers change).
+</Tip>
 
-<CardGroup cols={2}>
-  <Card
-    title="Sale API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/saleapi.html"
-    icon="receipt"
-  >
-    Export sales, returns, invoices, and dispatch events
-  </Card>
-  <Card
-    title="Order API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/orderapi.html"
-    icon="box"
-  >
-    Manage home delivery and click and collect orders
-  </Card>
-  <Card
-    title="Basket API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/basketapi.html"
-    icon="basket-shopping"
-  >
-    Create and manage shopping baskets in real time
-  </Card>
-  <Card
-    title="Quotation API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/quotationapi.html"
-    icon="file-invoice"
-  >
-    Create and retrieve price quotations
-  </Card>
-</CardGroup>
-
-## Inventory & Logistics
+## Platform and access
 
 <CardGroup cols={2}>
   <Card
-    title="Stock API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/stockapi.html"
-    icon="warehouse"
+    title="Authentication API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/authenticationapi.html"
+    icon="lock"
   >
-    Import stock corrections and export stock movements
+    Authenticate against the Tilroy APIs
   </Card>
   <Card
-    title="Transfer API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/transferapi.html"
-    icon="truck"
+    title="User API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/userapi.html"
+    icon="users"
   >
-    Manage stock transfers between DC and stores
+    Tilroy users
   </Card>
   <Card
-    title="Delivery API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/deliveryapi.html"
-    icon="truck-fast"
+    title="Shop API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/shopapi.html"
+    icon="store"
   >
-    Track deliveries
-  </Card>
-  <Card
-    title="DeliveryNote API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/deliverynoteapi.html"
-    icon="file-lines"
-  >
-    Access delivery notes
-  </Card>
-  <Card
-    title="Shipment API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/shipmentapi.html"
-    icon="ship"
-  >
-    Manage shipments
-  </Card>
-  <Card
-    title="Purchase API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/purchaseapi.html"
-    icon="cart-plus"
-  >
-    Manage purchase orders
+    Shops and their configuration; money transfers, petty cash and cash-ups
   </Card>
 </CardGroup>
 
-## Products & Pricing
+## Products and pricing
 
 <CardGroup cols={2}>
   <Card
@@ -94,46 +44,46 @@ Tilroy exposes a comprehensive set of APIs for every aspect of retail integratio
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/productapi.html"
     icon="tag"
   >
-    Import and manage product data
-  </Card>
-  <Card
-    title="Price API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/priceapi.html"
-    icon="euro-sign"
-  >
-    Import prices with scoping and validity rules
-  </Card>
-  <Card
-    title="Promotion API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/promotionapi.html"
-    icon="percent"
-  >
-    Manage promotions and discount rules
+    Products and their master data
   </Card>
   <Card
     title="Feature API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/featureapi.html"
     icon="star"
   >
-    Manage product features and attributes
+    Product features: import them and link them to products
   </Card>
   <Card
     title="Asset API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/assetapi.html"
     icon="image"
   >
-    Manage product assets and media
+    Digital assets, such as images
   </Card>
   <Card
     title="Addon API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/addonapi.html"
     icon="puzzle-piece"
   >
-    Manage product add-ons
+    Add-ons: import them and link them to products
+  </Card>
+  <Card
+    title="Price API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/priceapi.html"
+    icon="euro-sign"
+  >
+    Standard, promo and volume prices per shop, country or globally
+  </Card>
+  <Card
+    title="Promotion API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/promotionapi.html"
+    icon="percent"
+  >
+    Promotions
   </Card>
 </CardGroup>
 
-## Customers & Loyalty
+## Customers
 
 <CardGroup cols={2}>
   <Card
@@ -141,60 +91,121 @@ Tilroy exposes a comprehensive set of APIs for every aspect of retail integratio
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/customerapi.html"
     icon="user"
   >
-    Retrieve and update customer profiles
+    Customers and their data. Supports webhooks
   </Card>
   <Card
     title="Voucher API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/voucherapi.html"
     icon="ticket"
   >
-    Create and redeem gift vouchers and manage loyalty
-  </Card>
-  <Card
-    title="Authentication API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/authenticationapi.html"
-    icon="lock"
-  >
-    Get bearer tokens for customer API access
-  </Card>
-</CardGroup>
-
-## Shop & Operations
-
-<CardGroup cols={2}>
-  <Card
-    title="Shop API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/shopapi.html"
-    icon="store"
-  >
-    Export money transfers, petty cash, and cash-ups
+    Vouchers. Supports webhooks
   </Card>
   <Card
     title="Activity API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/activityapi.html"
-    icon="chart-line"
+    icon="calendar"
   >
-    Track store and user activity
+    Activities and workshops, and customer registrations for them
+  </Card>
+</CardGroup>
+
+## Sales and orders
+
+Not sure how baskets, sales and orders relate? Read [Transactions, sales and orders](/concepts/transactions-sales-orders) first. Payment type codes are listed on the [Sale API](/api-reference/sale-api#payments) page.
+
+<CardGroup cols={2}>
+  <Card
+    title="Basket API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/basketapi.html"
+    icon="basket-shopping"
+  >
+    Shopping baskets (transactions), online or in-store
+  </Card>
+  <Card
+    title="Sale API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/saleapi.html"
+    icon="receipt"
+  >
+    Completed sales
+  </Card>
+  <Card
+    title="Order API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/orderapi.html"
+    icon="box"
+  >
+    Orders and their dispatch. Supports webhooks
+  </Card>
+  <Card
+    title="Quotation API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/quotationapi.html"
+    icon="file-invoice"
+  >
+    Quotations
   </Card>
   <Card
     title="PaymentRequest API"
     href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/paymentrequestapi.html"
     icon="credit-card"
   >
-    Initiate payment requests
+    Payment requests
+  </Card>
+</CardGroup>
+
+## Stock and logistics
+
+<CardGroup cols={2}>
+  <Card
+    title="Stock API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/stockapi.html"
+    icon="warehouse"
+  >
+    Stock levels. Supports webhooks
   </Card>
   <Card
-    title="ProcessLog API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/processlogapi.html"
-    icon="clipboard-list"
+    title="Transfer API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/transferapi.html"
+    icon="truck"
   >
-    Access processing logs
+    Stock transfers
   </Card>
   <Card
-    title="User API"
-    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/userapi.html"
-    icon="users"
+    title="Purchase API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/purchaseapi.html"
+    icon="cart-plus"
   >
-    Manage users
+    Purchases from suppliers
+  </Card>
+  <Card
+    title="Delivery API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/deliveryapi.html"
+    icon="truck-fast"
+  >
+    Deliveries
+  </Card>
+  <Card
+    title="DeliveryNote API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/deliverynoteapi.html"
+    icon="file-lines"
+  >
+    Delivery notes
+  </Card>
+  <Card
+    title="Shipment API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/shipmentapi.html"
+    icon="ship"
+  >
+    Shipments
+  </Card>
+</CardGroup>
+
+## Services
+
+<CardGroup cols={2}>
+  <Card
+    title="Service API"
+    href="https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/serviceactionapi.html"
+    icon="wrench"
+  >
+    Workshop service orders such as repairs and maintenance, with their service types, service actions and mechanics
   </Card>
 </CardGroup>

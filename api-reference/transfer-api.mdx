@@ -10,7 +10,7 @@ The Transfer API handles all physical stock movements between locations in your 
 
 **POST /import/transfers** — Create or update a transfer record in Tilroy.
 
-Use this endpoint to tell Tilroy about a stock movement. Depending on the flags you include, a single import message can initiate a transfer, confirm receipt, close an open request, or trigger automatic dispatch for a home-delivery order. All import calls are asynchronous: Tilroy validates on receipt, returns `202 OK`, and processes the message in a background queue.
+Use this endpoint to tell Tilroy about a stock movement. Depending on the flags you include, a single import message can initiate a transfer, confirm receipt, close an open request, or trigger automatic dispatch for a home-delivery order. All import calls are asynchronous: Tilroy validates on receipt, returns `202 Accepted`, and processes the message in a background queue.
 
 See the [Transfer API reference](https://tilroy-apidocs-prd.s3.eu-west-1.amazonaws.com/transferapi.html) for the full request schema.
 

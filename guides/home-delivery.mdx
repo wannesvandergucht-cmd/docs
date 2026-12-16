@@ -10,14 +10,21 @@ Tilroy supports two omnichannel order types — Home Delivery (HD) and Click and
 
 <CardGroup cols={2}>
   <Card title="Home Delivery (HD)" icon="truck">
-    Goods are shipped from the DC or webshop location to the customer's address. The order is placed online or in-store and fulfilled by your logistics operation. Tilroy automatically creates a transfer request when the order is placed.
+    Goods are mostly shipped from the DC or webshop location to the customer's address. The order is placed online or in-store and fulfilled by your logistics operation. Tilroy automatically creates a transfer request when the order is placed.
   </Card>
   <Card title="Click and Collect (CC)" icon="store">
-    Goods are reserved for the customer and held at a specific store. The customer places the order online or in-store and collects in person. No outbound transfer is needed — stock is reserved at the pickup location.
+    Goods are reserved for the customer and held at a specific store. The customer places the order online or in-store and collects in person. In most cases no outbound transfer is needed — stock is reserved at the pickup location.
   </Card>
 </CardGroup>
 
 Both order types can be placed through the online webshop or directly at the POS. The resulting sale structure is identical — the `collectMethod` field on each line tells you which fulfilment type applies.
+
+Whether a transfer is needed depends on two shops on the order:
+
+- **shopStock** — the shop that provides the stock.
+- **shopHandling** — the shop that sends the goods to the customer (home delivery) or where the customer collects the order (click and collect).
+
+When these are different shops, Tilroy needs a transfer between them.
 
 ## Home Delivery Flow
 
@@ -90,10 +97,11 @@ Tilroy fully supports splitting a single Home Delivery order across multiple shi
 - Send a transfer for the items you are shipping. Reference the original request's `tilroyId`.
 - Tilroy creates a dispatch sale covering only the lines in that transfer.
 - Repeat for each subsequent shipment.
-- When no more goods will be shipped — even if the order is not fully fulfilled — set `doCloseRequest: true` on the final transfer. This closes the open transfer request and prevents it from remaining pending indefinitely.
+- When the shipment is complete, Tilroy closes the request automatically.
+- When nothing more will be shipped and the order is incomplete, set `doCloseRequest: true` on the last transfer.
 
 <Warning>
-  If you do not close an open transfer request with `doCloseRequest: true`, it will remain active in Tilroy. Always close requests explicitly when fulfilment is complete or cancelled.
+  An incomplete request that you do not close with `doCloseRequest: true` stays open in Tilroy.
 </Warning>
 
 ## Click and Collect Flow

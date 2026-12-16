@@ -11,9 +11,9 @@ Tilroy maintains a real-time inventory ledger across all your stores and distrib
 Tilroy tracks two stock quantities per SKU per location:
 
 - **Available stock** — the quantity physically present and available for sale.
-- **Reserved stock** — the quantity held for pending customer orders (click and collect or home delivery). Reserved stock is not available for other sales.
+- **Reserved stock** — the quantity held for pending customer orders (click and collect or home delivery) or transfer requests. Reserved stock is not available for other sales.
 
-Stock for your Distribution Center (DC) is imported into Tilroy via the **Stock API**. Store-level stock is maintained automatically as sales, returns, and transfers are processed.
+Store stock is maintained automatically as sales, returns, and transfers are processed.
 
 <Note>
   When a customer places an order, Tilroy immediately increases the reserved stock at the fulfilling location. Available stock is reduced at the point of dispatch, not at the point of order.
@@ -25,9 +25,9 @@ Transfers move stock between locations. Every transfer record carries a status t
 
 | Status | Name | Description |
 |--------|------|-------------|
-| `Q` | Queued / Request | A transfer has been requested but not yet dispatched. Stock remains at the source location. |
-| `T` | In Transfer | Goods are in transit. Stock has been deducted from the source but not yet booked to the destination. |
-| Received | Received | Goods have been received and booked to the destination location. Stock is now available at the destination. |
+| `Q` | Queued / Request | A transfer has been requested but not yet dispatched. Stock remains at the source location and is reserved. |
+| `T` | In Transfer | Goods are in transit. Stock has been deducted from the source but not yet booked to the destination. Stock in transfer is not part of available stock. |
+| `R` | Received | Goods have been received and booked to the destination location. Stock is now available at the destination. |
 
 ## Transfer Flags
 
@@ -35,7 +35,7 @@ When you import a transfer via `POST /import/transfers`, a set of boolean flags 
 
 | Flag | Type | Description |
 |------|------|-------------|
-| `isRequest` | boolean | Marks this transfer as a **request** rather than a dispatch. Used by stores to request stock from the DC. Status is set to `Q`. |
+| `isRequest` | boolean | Marks this transfer as a **request** rather than a dispatch. Used when a store requests stock from the warehouse or from another shop. Status is set to `Q`. |
 | `doReceipt` | boolean | Automatically books the goods as **received** at the destination without requiring a separate manual confirmation step. |
 | `doCloseRequest` | boolean | Closes an open transfer request. Use this when a request is partially fulfilled or cannot be fulfilled at all. |
 | `doCheckOffOpenRequests` | boolean | Instructs Tilroy to automatically match this transfer against any open requests (`Q` status) at the destination. |
@@ -65,16 +65,15 @@ Tilroy supports four standard transfer flows. Each flow uses a different combina
 <Accordion title="Push delivery — DC to store">
   The DC proactively sends stock to a store.
 
-  1. DC imports a transfer via `POST /import/transfers` with `status = T` and `doReceipt = false`.
-  2. The store receives a transfer event via `GET /export/transfers`.
-  3. The store confirms receipt. Tilroy books the stock to the store.
-  4. If there is a quantity discrepancy (see below), Tilroy creates a reverse transfer for the delta.
+  1. DC imports a transfer via `POST /import/transfers` with `status = T`.
+  2. The store receives the goods and confirms receipt. Tilroy books the stock to the store.
+  3. If there is a quantity discrepancy (see below), Tilroy creates a reverse transfer for the delta.
 </Accordion>
 
 <Accordion title="Pull / store order — store requests from DC">
   A store requests stock from the DC.
 
-  1. The store creates a transfer request via `POST /import/transfers` with `isRequest = true` and `status = Q`.
+  1. The store creates a transfer request in the POS (`isRequest = true`, `status = Q`). It appears on `GET /export/transfers`.
   2. The DC picks the request and imports a transfer referencing the store's `tilroyId`.
   3. The store receives the transfer and confirms receipt. Tilroy closes the request.
 </Accordion>
@@ -86,8 +85,8 @@ Tilroy supports four standard transfer flows. Each flow uses a different combina
 <Accordion title="Return to DC — store sends stock back">
   A store returns stock to the DC.
 
-  1. The store imports a transfer via `POST /import/transfers` with `status = T`.
-  2. The DC receives a transfer event via `GET /export/transfers`.
+  1. The store sends a transfer with `status = T`.
+  2. The DC picks it up from `GET /export/transfers`.
   3. The DC confirms receipt via `POST /import/transfers`. Tilroy books the returned stock.
 </Accordion>
 
@@ -100,6 +99,4 @@ When the quantity received at a destination differs from the quantity that was d
 
 If `quantityReceived` is less than `quantityTransferred`, Tilroy creates a **reverse transfer** for the delta and books it back to the source location. The reverse transfer includes a `basedOn` segment that references the original transfer, so you can trace the discrepancy in your ERP.
 
-<Warning>
-  Always provide both `quantityTransferred` and `quantityReceived` when confirming receipt. If you omit `quantityReceived`, Tilroy assumes full receipt and no reverse transfer is created — even if goods were missing.
-</Warning>
+For detailed flows and example payloads, see [Stock transfers](/guides/stock-transfers).

@@ -6,6 +6,8 @@ description: "Export money transfers, petty cash, and cash-up data from Tilroy t
 
 Tilroy tracks all cash movements, register counts, and small cash transactions at the register level. Export these records via the Shop API to reconcile your financial records, account for end-of-day cash positions, and post petty cash entries to your ledger. All three endpoints share the same incremental pull pattern — filter by `dateExportedSince` and paginate with `count`.
 
+For a complete cash reconciliation, process both **money transfers** and **petty cash**. Petty cash is not included in the money transfer export.
+
 ## Money Transfers
 
 **Endpoint:** `GET /export/moneytransfer`
@@ -18,11 +20,11 @@ A money transfer represents a movement of cash between two locations, or a chang
 | Set | Not set | Cash leaves a location (e.g., cash counted out, discrepancy shortfall) |
 | Not set | Set | Cash arrives at a location (e.g., opening float added, discrepancy surplus) |
 
-Use money transfers as your primary reconciliation feed. Every cash event in Tilroy — including cash-ups and petty cash — ultimately generates one or more money transfer records, so you can build a complete cash audit trail from this single endpoint.
+Use money transfers as the main feed for cash movements between locations and for cash-up discrepancies.
 
-<Tip>
-  If you only need a high-level cash reconciliation without the detail of individual petty cash or cash-up events, the money transfer feed alone is sufficient for most ERP postings.
-</Tip>
+<Warning>
+  Petty cash does **not** create money transfers. The money transfer feed alone is not a complete cash audit trail: combine it with the petty cash export below.
+</Warning>
 
 ## Petty Cash
 
@@ -30,14 +32,7 @@ Use money transfers as your primary reconciliation feed. Every cash event in Til
 
 Petty cash records capture small, ad-hoc cash payments or receipts made directly from a register — for example, buying supplies, paying a parking fee, or receiving a small cash donation. Each petty cash entry includes the amount, direction (payment or receipt), and a description entered by the store associate.
 
-Every petty cash event also generates a corresponding money transfer. You have two options:
-
-- **Track petty cash separately:** Pull `GET /export/pettycashes` for detailed coding (description, category) and post them as individual ledger entries.
-- **Track via money transfers only:** Ignore the petty cash endpoint and let the money transfer feed absorb petty cash movements alongside other cash events.
-
-<Info>
-  Avoid double-counting: if you pull both `GET /export/pettycashes` and `GET /export/moneytransfer`, reconcile the two feeds so that petty cash amounts are not posted twice.
-</Info>
+Petty cash events do not create money transfers, so you need this endpoint for a complete reconciliation. Pull petty cash alongside money transfers and post each entry as its own ledger entry. The two feeds don't overlap, so there is no risk of double postings.
 
 ## Cash-Ups
 
@@ -58,50 +53,9 @@ Discrepancies automatically generate money transfer records — a surplus create
   If you pull both endpoints, use the cash-up records for detailed daily reconciliation reports (counted vs. expected, per register) and use the money transfer records to drive your actual ledger postings. The discrepancy amount will appear in both — reconcile on the cash-up reference to avoid duplicate postings.
 </Accordion>
 
-## Payment Type Reference
+## Payment Types
 
-The following payment type codes appear in sale and cash-up records. Use these codes to map Tilroy payment types to your ERP's payment accounts.
-
-| Code | Description |
-|------|-------------|
-| `Cash` | Cash payment |
-| `Cadeau` | Gift card |
-| `Tegoed` / `Credit` | Customer credit (store credit) |
-| `Voorschot` / `Acompte` | Advance / deposit payment |
-| `Bancontact/MC` | Bancontact / Maestro card |
-| `Mastercard` | Mastercard (in-store) |
-| `VISA` | Visa (in-store) |
-| `AMEX` | American Express |
-| `Maestro` | Maestro |
-| `Payconiq` | Payconiq mobile payment |
-| `EFT/CB` | Electronic funds transfer / Carte Bleue |
-| `Edenred Ecocheque` | Edenred eco voucher |
-| `Edenred Culturepass` | Edenred culture voucher |
-| `Edenred Lunchpass` | Edenred lunch voucher |
-| `Edenred Ecopass` | Edenred eco pass |
-| `Edenred Cadeaupass` | Edenred gift pass |
-| `Monizze` | Monizze meal/eco voucher |
-| `Sodexo Consumptie` | Sodexo consumption voucher |
-| `NEXT SALE DISCOUNT` | Loyalty discount applied at next sale |
-| `Rounding` | Cent rounding adjustment |
-| `iDEAL` | iDEAL online payment (Netherlands) |
-| `KBC Online` | KBC online banking |
-| `CBC Online` | CBC online banking |
-| `ING HomePay` | ING HomePay online banking |
-| `PAYPAL` | PayPal |
-| `Klarna` | Klarna buy-now-pay-later |
-| `Adyen` | Adyen payment gateway |
-| `Mollie` | Mollie payment gateway (and sub-types) |
-| `PAY.NL` | PAY.NL payment gateway (and sub-types) |
-| `Mastercard web` | Mastercard (online) |
-| `Visa web` | Visa (online) |
-| `Ogone` | Ogone / Worldline payment gateway |
-| `Kadoz` | Kadoz gift card |
-| `Buyway` | Buyway instalment payment |
-
-<Note>
-  The payment types active on your account depend on your payment provider configuration and the modules enabled for your Tilroy environment. Contact your Tilroy account manager to confirm which payment type codes are in use for your integration.
-</Note>
+Sale and cash-up records use the payment type codes listed in the [Sale API reference](/api-reference/sale-api#payments). The codes active on your account depend on your payment provider configuration.
 
 ## Filtering Tips
 
